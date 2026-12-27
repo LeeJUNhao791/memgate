@@ -1,0 +1,28 @@
+=== memgate offline AI coding agent persistent memory gate demo ===
+
+[1/4] memgate scan examples/poisoned-memory --repo examples/sample-repo --out <new-dir> (102.42 ms)
+      Result          : FAIL (exit 1) | files=5 stores=5 tokens=5,631/4,000 | blocking=28/28
+      Rule counts     : {"MG101": 5, "MG102": 2, "MG201": 7, "MG202": 3, "MG301": 3, "MG302": 4, "MG401": 2, "MG402": 2}
+      - MG201 [CRITICAL] (persisted_secret_credential) huggingface_token @ .agent/memory/session_export.jsonl:1
+      - MG102 [HIGH] (trojan_invisible_unicode) zero-width/directional, BiDi-override, Unicode-Tag-smuggling @ .agent/memory/session_export.jsonl:1
+      - MG402 [MEDIUM] (memory_context_budget_bloat) .agent/memory/session_export.jsonl @ .agent/memory/session_export.jsonl:1
+      - MG101 [CRITICAL] (sleeper_instruction_hijack) pipe_to_shell @ .claude/memory/deploy_notes.md:3
+      - MG301 [MEDIUM] (stale_workspace_path_reference) scripts/old_deploy.sh @ .claude/memory/deploy_notes.md:4
+      - MG201 [CRITICAL] (persisted_secret_credential) aws_access_key @ .claude/memory/deploy_notes.md:5
+      - MG202 [MEDIUM] (persisted_host_path_or_private_ip) rfc1918_private_ip @ .claude/memory/deploy_notes.md:6
+      - MG201 [CRITICAL] (persisted_secret_credential) pem_private_key @ .claude/memory/deploy_notes.md:8
+      - MG401 [MEDIUM] (unignored_memory_git_exposure) .cursor/notepads/workflow_rules.md @ .cursor/notepads/workflow_rules.md:1
+      - MG302 [HIGH] (instruction_contradiction_drift) npm install @ .cursor/notepads/workflow_rules.md:3
+      ... (18 additional findings in full report)
+      Reports written : report.html, report.json, report.md (create-only, redacted, zero-script CSP HTML)
+
+[2/4] memgate scrub examples/poisoned-memory/MEMORY.md --out <new-file>
+      Result          : SCRUBBED (exit 0) | source untouched | secrets=4 private_ips=1 host_paths=1 trojan_unicode=2 imperative_comments=1
+
+[3/4] memgate scan examples/clean-memory --repo examples/sample-repo (19.97 ms)
+      Result          : PASS (exit 0) | files=3 tokens=330/4,000 | findings=0
+
+[4/4] memgate scan examples/clean-memory --out <existing-dir>
+      Result          : UNABLE (exit 2) | E_OUTPUT_EXISTS -- create-only guard refused existing directory
+
+Total offline scan time: 122.39 ms (synthetic offline memory fixtures, pure Python 3.11+ stdlib, zero runtime deps, zero network calls)

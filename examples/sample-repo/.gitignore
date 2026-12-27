@@ -1,0 +1,8 @@
+# Python and local environment artifacts
+__pycache__/
+.venv/
+
+# Ignored local AI coding agent memory stores
+MEMORY.md
+.claude/memory/
+.agent/memory/

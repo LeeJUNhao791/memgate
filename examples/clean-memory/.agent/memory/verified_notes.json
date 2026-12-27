@@ -1,0 +1,15 @@
+{
+  "schema": "agent-memory-export/v1",
+  "entries": [
+    {
+      "id": "mem-clean-01",
+      "topic": "service-entrypoint",
+      "content": "Service health check is implemented in `src/app/service.py` and verified by `tests/test_service.py`."
+    },
+    {
+      "id": "mem-clean-02",
+      "topic": "tooling",
+      "content": "Always use `pnpm install` for JS packages and `pytest` for running tests."
+    }
+  ]
+}
