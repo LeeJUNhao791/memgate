@@ -33,7 +33,7 @@ class TestCLIAndReports(unittest.TestCase):
         code, out, err = _run_cli(["--version"])
         self.assertEqual(code, 0)
         self.assertEqual(out.strip(), f"memgate {__version__}")
-        self.assertEqual(out.strip(), "memgate 0.1.0-preview.1")
+        self.assertEqual(out.strip(), "memgate 0.1.0")
         self.assertEqual(err, "")
 
         for fmt in ("text", "json", "markdown"):

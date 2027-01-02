@@ -1,14 +1,14 @@
 # memgate
 
 [![CI](https://github.com/LeeJUNhao791/memgate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/memgate/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/memgate?include_prereleases)](https://github.com/LeeJUNhao791/memgate/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/memgate)](https://github.com/LeeJUNhao791/memgate/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **English** | [简体中文](README.zh-CN.md)
 
 **Offline, strictly read-only, zero-dependency static security, secret-scrubbing, and stale-drift gate for AI coding agent persistent memory stores — auditing `MEMORY.md`, `.claude/memory/**/*.md`, `.claude/projects/*/memory/*.md`, `.serena/memories/*.md`, `.cursor/notepads/*.md`, `.agent/memory/*.{md,json,jsonl}`, and `claude-mem` / `deja-vu` Markdown/JSON/JSONL exports in milliseconds.**
 
-> Preview release (`v0.1.0-preview.1` / PEP 440 `0.1.0rc1`): install from source in a fresh virtual environment (`pip install --no-deps -e .`). `memgate --version` prints `memgate 0.1.0-preview.1`.
+> Stable release [**v0.1.0**](https://github.com/LeeJUNhao791/memgate/releases/tag/v0.1.0): GitHub tag `v0.1.0` matches `pyproject.toml` `0.1.0`; `memgate --version` prints `memgate 0.1.0` (`pip install memgate` or `uvx memgate` once published to PyPI). See [CHANGELOG.md](CHANGELOG.md).
 
 *Pure Python 3.11+ standard library &middot; Zero third-party runtime dependencies &middot; 100% offline strictly read-only scanning &middot; Cross-platform (Linux, macOS, Windows)*
 
@@ -92,7 +92,7 @@ memgate scan . --max-memory-tokens 3000 --fail-on high --format json
 | `memgate scan <path-or-dir>` | Strictly read-only offline static scan of a memory file or directory of persistent agent memory stores | `--repo <repo-dir>`, `--format text\|json\|markdown\|html`, `--out <new-dir>`, `--max-memory-tokens 4000`, `--fail-on critical\|high\|medium\|low`, `--max-files 500`, `--max-file-bytes 2097152` |
 | `memgate scrub <memory-file>` | Create-only redacted copy replacing secrets, private IPs, and host paths, and stripping Trojan Unicode and imperative HTML comments (source untouched) | `--out <new-file>` (required), `--format text\|json`, `--max-file-bytes 2097152` |
 | `memgate rules` | Print deterministic `MG101`–`MG402` rule catalog and exit `0` | `--format text\|json\|markdown` |
-| `memgate --version` | Print version (`memgate 0.1.0-preview.1`) and exit `0` | — |
+| `memgate --version` | Print version (`memgate 0.1.0`) and exit `0` | — |
 
 ### Three-State Exit Contract
 

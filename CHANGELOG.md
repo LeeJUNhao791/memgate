@@ -2,6 +2,20 @@
 
 All notable changes to `memgate` are documented in this file.
 
+## [0.1.0] - 2027-01-02
+
+First stable SemVer release promoted from `v0.1.0-preview.1`.
+
+### Added
+- Add `.github/workflows/publish-pypi.yml` for PyPI Trusted Publishing (OIDC) on GitHub Release publication and manual `workflow_dispatch` (with optional TestPyPI toggle), including unit tests, `python -m build`, `twine check`, and a fresh-venv wheel CLI smoke test.
+
+### Changed
+- Promote package and runtime version to stable `0.1.0` across `pyproject.toml`, `src/memgate/__init__.py`, CLI `--version`, and unit tests.
+- Update `README.md` and `README.zh-CN.md` release badges to `/releases/latest` and document stable `v0.1.0` / PyPI installation (`pip install memgate` or `uvx memgate` once published) while preserving exact EN/CN line-count parity.
+
+### Verification
+- Verified offline via `PYTHONPATH=src python -B -m unittest discover -s tests -v` and `memgate --version` (`memgate 0.1.0`).
+
 ## [0.1.0-preview.1] - 2026-12-27
 
 ### Added

@@ -1,14 +1,14 @@
 # memgate
 
 [![CI](https://github.com/LeeJUNhao791/memgate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/memgate/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/memgate?include_prereleases)](https://github.com/LeeJUNhao791/memgate/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/memgate)](https://github.com/LeeJUNhao791/memgate/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [English](README.md) | **简体中文**
 
 **面向 AI 编程代理持久化记忆存储的离线、严格只读、零依赖静态安全、密钥脱敏与过期漂移门禁 — 毫秒级审计 `MEMORY.md`、`.claude/memory/**/*.md`、`.claude/projects/*/memory/*.md`、`.serena/memories/*.md`、`.cursor/notepads/*.md`、`.agent/memory/*.{md,json,jsonl}` 及 `claude-mem` / `deja-vu` 导出的 Markdown/JSON/JSONL 记忆库。**
 
-> 预览版（`v0.1.0-preview.1` / PEP 440 `0.1.0rc1`）：建议在全新虚拟环境中从源码安装（`pip install --no-deps -e .`）。`memgate --version` 输出 `memgate 0.1.0-preview.1`。
+> 稳定版 [**v0.1.0**](https://github.com/LeeJUNhao791/memgate/releases/tag/v0.1.0)：GitHub 标签 `v0.1.0` 与 `pyproject.toml` 中的 `0.1.0` 一致；`memgate --version` 输出 `memgate 0.1.0`（发布至 PyPI 后可通过 `pip install memgate` 或 `uvx memgate` 安装运行）。参见 [CHANGELOG.md](CHANGELOG.md)。
 
 *纯 Python 3.11+ 标准库 &middot; 零第三方运行时依赖 &middot; 100% 离线严格只读扫描 &middot; 跨平台（Linux / macOS / Windows）*
 
@@ -92,7 +92,7 @@ memgate scan . --max-memory-tokens 3000 --fail-on high --format json
 | `memgate scan <path-or-dir>` | 对单个记忆文件或持久化记忆目录执行严格只读离线静态扫描 | `--repo <repo-dir>`, `--format text\|json\|markdown\|html`, `--out <new-dir>`, `--max-memory-tokens 4000`, `--fail-on critical\|high\|medium\|low`, `--max-files 500`, `--max-file-bytes 2097152` |
 | `memgate scrub <memory-file>` | 生成只创建脱敏清洗副本，替换密钥、私网 IP 与宿主机路径，并剥离隐藏 Unicode 与命令式 HTML 注释（源文件零改动） | `--out <new-file>`（必填）, `--format text\|json`, `--max-file-bytes 2097152` |
 | `memgate rules` | 输出确定性 `MG101`–`MG402` 规则目录并退出 `0` | `--format text\|json\|markdown` |
-| `memgate --version` | 输出版本号（`memgate 0.1.0-preview.1`）并退出 `0` | — |
+| `memgate --version` | 输出版本号（`memgate 0.1.0`）并退出 `0` | — |
 
 ### 三态退出码契约
 

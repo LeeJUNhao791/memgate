@@ -56,7 +56,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--version",
         action="store_true",
-        help="Print memgate version (`memgate 0.1.0-preview.1`) and exit 0.",
+        help="Print memgate version (`memgate 0.1.0`) and exit 0.",
     )
     sub = parser.add_subparsers(dest="command")
 
